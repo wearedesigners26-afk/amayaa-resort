@@ -1,915 +1,188 @@
 
-/* =========================================
-   AMAYAA RESORT - RESPONSIVE LAYOUT FIX
-   Desktop / Tablet / Mobile
-========================================= */
+/* =====================================
+   AMAYAA - FINAL RESPONSIVE OVERRIDES
+===================================== */
 
-/* Global fixes */
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html {
-  width: 100%;
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-}
-
+html,
 body {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
 }
 
 img {
   max-width: 100%;
+  height: auto;
 }
 
-section,
-footer {
+.hero,
+.discover,
+.about,
+.why,
+.nature,
+.dine,
+.experiences,
+.reviews,
+.showcase,
+.stays,
+.site-footer {
+  width: 100%;
   min-width: 0;
 }
 
-:root {
-  --green: #014709;
-  --bg: #F7EDE4;
+.discover,
+.nature,
+.why-grid,
+.dine-grid,
+.exp-grid,
+.stay-grid,
+.review-grid,
+.f-grid {
+  min-width: 0;
 }
 
-/* =========================================
-   DESKTOP - 1200px and above
-========================================= */
-
-@media (min-width: 1200px) {
-
-  .navbar,
-  .hero-content,
-  .discover,
-  .why,
-  .nature,
-  .dine-grid,
-  .exp-grid,
-  .stay-grid,
-  .f-grid {
-    max-width: 1140px;
-  }
-
-  .hero-content {
-    padding-left: 20px;
-  }
-
-  .discover,
-  .why,
-  .nature,
-  .dine-grid,
-  .exp-grid,
-  .stay-grid,
-  .f-grid {
-    padding-left: 20px;
-  }
-
-  .reviews,
-  .showcase {
-    padding-left: 20px;
-  }
+.discover > *,
+.nature > *,
+.why-grid > *,
+.dine-grid > *,
+.exp-grid > *,
+.stay-grid > *,
+.review-grid > *,
+.f-grid > * {
+  min-width: 0;
 }
 
-/* =========================================
-   LAPTOP - 1025px to 1199px
-========================================= */
-
-@media (min-width: 1025px) and (max-width: 1199px) {
-
-  .hero {
-    min-height: 580px;
-  }
-
+@media (max-width: 1024px) {
   .navbar {
-    padding-left: 24px;
-    padding-right: 24px;
+    width: 100%;
   }
 
   .nav-pill {
-    gap: 25px;
-    padding: 0 20px;
+    min-width: 0;
   }
 
   .nav-links {
-    gap: 16px;
-  }
-
-  .hero-content {
-    padding-left: 30px;
-  }
-
-  .discover,
-  .why,
-  .nature,
-  .dine-grid,
-  .exp-grid,
-  .stay-grid,
-  .reviews,
-  .showcase,
-  .f-grid {
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-
-  .why-grid {
-    gap: 35px;
-  }
-
-  .exp-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .exp-photo {
-    grid-column: 1 / -1;
-    max-width: 700px;
-    margin: 0 auto;
-  }
-
-  .stay-grid {
-    grid-template-columns: 260px 1fr;
-    gap: 25px;
-  }
-
-  .stay-cards {
-    gap: 12px;
-  }
-
-  .f-grid {
-    gap: 20px;
-  }
-}
-
-/* =========================================
-   TABLET - 601px to 1024px
-========================================= */
-
-@media (min-width: 601px) and (max-width: 1024px) {
-
-  .hero {
-    height: auto;
-    min-height: 0;
-    padding-bottom: 58vw;
-  }
-
-  .hero-bg {
-    height: 70vw;
-    object-position: center;
-  }
-
-  .navbar {
-    padding: 22px 24px 0;
-  }
-
-  .nav-pill {
-    height: 58px;
-    gap: 18px;
-    padding: 0 18px;
-  }
-
-  .menu-btn {
-    display: block;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 68px;
-    left: 0;
-    width: 240px;
-    padding: 14px 20px;
-    background: #fff;
-    border-radius: 14px;
-    flex-direction: column;
-    gap: 5px;
-    box-shadow: 0 12px 30px rgba(0,0,0,.12);
-  }
-
-  .nav-links.open {
-    display: flex;
-  }
-
-  .contact-btn {
-    padding: 12px 18px;
-  }
-
-  .hero-content {
-    padding: 55px 24px 0;
-  }
-
-  .hero-content h1 {
-    font-size: clamp(48px, 7vw, 68px);
-  }
-
-  /* All main sections */
-  .discover,
-  .why,
-  .nature,
-  .dine-grid,
-  .exp-grid,
-  .stay-grid,
-  .reviews,
-  .showcase,
-  .f-grid {
-    padding-left: 24px;
-    padding-right: 24px;
+    z-index: 1000;
   }
 
   .discover,
   .nature {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .discover-img,
-  .nature-img {
-    width: 100%;
-    max-width: 680px;
-    margin: auto;
-  }
-
-  .gallery {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .gallery img {
+  .why-grid,
+  .dine-grid,
+  .stay-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .why-photo,
+  .discover-img,
+  .nature-img,
+  .dine-photo,
+  .exp-photo {
     width: 100%;
-  }
-
-  .gallery img.mid {
-    grid-column: 1 / -1;
-    order: -1;
-  }
-
-  .why-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .why-photo {
-    width: 100%;
-    height: 420px;
-  }
-
-  .cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .dine-grid {
-    grid-template-columns: 1fr;
-    gap: 50px;
-  }
-
-  .dine-grid::before,
-  .dine-grid::after {
-    display: none;
-  }
-
-  .dine-row {
-    padding-right: 0;
-  }
-
-  .dine-photo {
-    width: 100%;
+    max-width: 100%;
   }
 
   .exp-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-  }
-
-  .exp-photo {
-    grid-column: 1 / -1;
-    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .review-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .review-col:nth-child(2) {
-    grid-column: 1 / -1;
-    order: -1;
-  }
-
-  .show-stage {
-    aspect-ratio: 100 / 65;
-  }
-
-  .stay-grid {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .stay-cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .f-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .f-brand {
-    grid-column: 1 / -1;
-  }
 }
 
-/* =========================================
-   MOBILE - 600px and below
-========================================= */
-
 @media (max-width: 600px) {
-
-  body {
-    font-size: 15px;
-  }
-
-  /* Hero */
   .hero {
-    height: auto;
+    width: 100%;
     min-height: 0;
-    padding-bottom: 82vw;
   }
 
-  .hero-bg {
-    height: 100%;
-    min-height: 100%;
-    object-fit: cover;
-    object-position: 65% center;
-  }
-
-  .hero::after {
-    height: 25%;
-  }
-
-  /* Navbar */
   .navbar {
-    padding: 16px 16px 0;
-    gap: 10px;
+    padding-left: 14px;
+    padding-right: 14px;
   }
 
-  .nav-pill {
-    height: 52px;
-    padding: 0 10px 0 12px;
-    gap: 8px;
-    flex: 1;
-    justify-content: space-between;
-  }
-
-  .logo img {
-    width: 78px;
-  }
-
-  .menu-btn {
-    display: block;
-    width: 40px;
-    height: 40px;
-    font-size: 23px;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 62px;
-    left: 0;
-    right: 0;
-    width: 100%;
-    padding: 12px 18px;
-    background: #fff;
-    border-radius: 14px;
-    flex-direction: column;
-    gap: 4px;
-    box-shadow: 0 12px 30px rgba(0,0,0,.13);
-  }
-
-  .nav-links.open {
-    display: flex;
-  }
-
-  .nav-links a {
-    display: block;
-    padding: 11px 0;
-    font-size: 14px;
-  }
-
-  .contact-btn {
-    white-space: nowrap;
-    padding: 11px 12px;
-    font-size: 11px;
-  }
-
-  /* Hero Content */
   .hero-content {
-    padding: 40px 20px 0;
-  }
-
-  .welcome {
-    font-size: 11px;
-    margin-bottom: 12px;
-  }
-
-  .hero-content h1 {
-    font-size: clamp(36px, 10vw, 48px);
-    line-height: 1.12;
-    margin-bottom: 14px;
-  }
-
-  .hero-content .text {
-    font-size: 13px;
-    line-height: 1.6;
-    max-width: 300px;
-  }
-
-  .explore-btn {
-    padding: 12px 19px;
-    font-size: 13px;
-  }
-
-  /* Common Section Spacing */
-  .discover,
-  .about,
-  .why,
-  .nature,
-  .dine,
-  .experiences,
-  .reviews,
-  .showcase,
-  .stays {
     width: 100%;
-    max-width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-  }
-
-  .discover,
-  .why,
-  .nature,
-  .dine-grid,
-  .exp-grid,
-  .stay-grid,
-  .reviews,
-  .showcase,
-  .f-grid {
     padding-left: 18px;
     padding-right: 18px;
   }
 
   .discover,
-  .nature {
-    grid-template-columns: 1fr;
-    gap: 25px;
-    padding-top: 45px;
-    padding-bottom: 45px;
+  .why,
+  .nature,
+  .reviews,
+  .showcase {
+    padding-left: 18px;
+    padding-right: 18px;
   }
 
-  /* Headings */
-  .discover h2,
-  .about h2,
-  .why h2,
-  .nature h2,
-  .dine h2,
-  .experiences h2,
-  .reviews h2,
-  .showcase h2,
-  .stays h2 {
-    font-size: clamp(30px, 8.5vw, 39px);
-    line-height: 1.18;
-    margin-bottom: 16px;
-  }
-
-  /* Paragraphs */
-  .lead,
-  .about-sub,
-  .nature-sub,
-  .dine-sub,
-  .exp-sub,
-  .stay-sub {
-    font-size: 16px;
-    line-height: 1.65;
-  }
-
-  .lead br,
-  .about-sub br {
-    display: none;
-  }
-
-  /* Lists */
-  .points {
-    margin-bottom: 24px;
-  }
-
-  .points li {
-    font-size: 14px;
-    line-height: 1.6;
-    padding-left: 25px;
-    margin-bottom: 12px;
-  }
-
-  /* Images */
-  .discover-img,
-  .nature-img,
-  .dine-photo,
-  .exp-photo {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-  }
-
-  /* About */
   .about {
-    padding: 50px 18px;
+    padding-left: 18px;
+    padding-right: 18px;
   }
 
-  .about::before {
-    height: 100%;
-    bottom: 0;
-    background-position: center;
+  .dine-grid,
+  .exp-grid,
+  .stay-grid,
+  .f-grid {
+    padding-left: 18px;
+    padding-right: 18px;
   }
 
   .gallery {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 25px;
   }
 
-  .gallery img {
-    display: block;
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
+  .why-grid,
+  .cards,
+  .dine-grid,
+  .exp-grid,
+  .review-grid,
+  .stay-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .gallery img.mid {
-    grid-column: 1 / -1;
-    order: -1;
-    height: 210px;
-  }
-
-  /* Why Choose Us */
-  .why {
-    padding-top: 45px;
-    padding-bottom: 50px;
-  }
-
-  .why-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .why-photo {
-    width: 100%;
-    height: 280px;
-    object-fit: cover;
-  }
-
-  .cards {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .col {
-    gap: 14px;
-  }
-
-  .col + .col {
-    padding-top: 0;
-  }
-
-  .card {
-    padding: 22px 18px;
-  }
-
-  .card h3 {
-    font-size: 19px;
-  }
-
-  .card p {
-    font-size: 14px;
-    line-height: 1.6;
-  }
-
-  /* Nature */
-  .nature {
-    gap: 25px;
-  }
-
-  /* Dining */
-  .dine {
-    padding-top: 35px;
-    padding-bottom: 40px;
-  }
-
-  .dine-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding-top: 0;
-  }
-
-  .dine-grid::before,
-  .dine-grid::after {
-    display: none;
-  }
-
-  .dine-col,
-  .dine-col + .dine-col {
-    padding: 0;
-    min-width: 0;
-  }
-
-  .dine-col + .dine-col .dine-sub {
-    width: auto;
-  }
-
-  .dine-row {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 0;
-    margin-bottom: 22px;
-  }
-
-  .dine-sub {
-    max-width: 100%;
-  }
-
-  .dine-photo {
-    aspect-ratio: 4 / 3;
-  }
-
-  /* Experiences */
-  .experiences {
-    padding: 55px 0;
-    background-size: cover;
-  }
-
-  .exp-grid {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-
-  .exp-cards {
+  .exp-cards,
+  .f-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .exp-cards li {
-    min-height: 100px;
-    font-size: 13px;
-  }
-
-  .exp-photo {
-    width: 100%;
-  }
-
-  /* Reviews */
-  .reviews {
-    padding-top: 50px;
-    padding-bottom: 50px;
-  }
-
-  .review-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .review-col {
-    gap: 15px;
-  }
-
-  .review-col:nth-child(2) {
-    grid-column: auto;
-    width: 100%;
-    max-width: 100%;
-    order: -1;
-  }
-
-  .review {
-    padding: 22px 18px;
-  }
-
-  .review-feature > img {
-    width: 100%;
-    height: 240px;
-    object-fit: cover;
-  }
-
-  /* Gallery Slider */
-  .showcase {
-    padding-top: 50px;
-    padding-bottom: 50px;
   }
 
   .show-stage {
     width: 100%;
-    aspect-ratio: 4 / 3;
-  }
-
-  .show-stage img {
-    height: 85%;
-    max-width: 72%;
-    object-fit: cover;
-  }
-
-  .show-stage img[data-pos="-1"] {
-    transform: translate(-50%, -50%) translateX(-40%) scale(.78);
-  }
-
-  .show-stage img[data-pos="1"] {
-    transform: translate(-50%, -50%) translateX(40%) scale(.78);
-  }
-
-  .show-stage img[data-pos="-2"],
-  .show-stage img[data-pos="2"] {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .show-controls {
-    gap: 12px;
-  }
-
-  .show-prev,
-  .show-next {
-    width: 38px;
-    height: 38px;
-    font-size: 23px;
-  }
-
-  /* Stays */
-  .stays {
-    padding-top: 50px;
-    padding-bottom: 50px;
-  }
-
-  .stay-grid {
-    grid-template-columns: 1fr;
-    gap: 25px;
+    max-width: 100%;
   }
 
   .stay-cards {
-    display: flex;
-    gap: 14px;
-    width: 100%;
-    overflow-x: auto;
-    padding: 8px 0 15px;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .stay-card {
-    flex: 0 0 78%;
-    min-width: 0;
-    scroll-snap-align: start;
-  }
-
-  .stay-card img {
-    width: 100%;
-  }
-
-  /* Footer */
-  .site-footer {
-    margin-top: 0;
-    padding-top: 0;
-    background: none;
-  }
-
-  .site-footer::before {
-    top: 70px;
-    bottom: 0;
-    background-size: cover;
-    background-position: center top;
+    max-width: 100%;
   }
 
   .cta {
-    padding: 0 18px 40px;
-  }
-
-  .cta h2 {
-    font-size: clamp(30px, 8.5vw, 38px);
-    line-height: 1.25;
-  }
-
-  .f-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px 16px;
-    padding-bottom: 35px;
-  }
-
-  .f-brand {
-    grid-column: 1 / -1;
-  }
-
-  .f-logo {
-    width: 135px;
-  }
-
-  .f-brand p {
-    font-size: 13px;
-  }
-
-  .f-col h3 {
-    font-size: 17px;
-    margin: 0 0 14px;
-  }
-
-  .f-col a {
-    font-size: 13px;
-  }
-
-  .copy {
-    font-size: 11px;
-    padding: 15px 12px;
+    width: 100%;
   }
 }
 
-/* =========================================
-   SMALL MOBILE - 380px and below
-========================================= */
-
 @media (max-width: 380px) {
-
-  .navbar {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-
-  .nav-pill {
-    gap: 4px;
-    padding-left: 8px;
-  }
-
-  .logo img {
-    width: 68px;
-  }
-
-  .contact-btn {
-    font-size: 10px;
-    padding: 10px;
-  }
-
-  .hero-content {
-    padding-left: 16px;
-    padding-right: 16px;
+  .exp-cards,
+  .f-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-content h1 {
     font-size: 34px;
-  }
-
-  .gallery img {
-    height: 120px;
-  }
-
-  .gallery img.mid {
-    height: 170px;
-  }
-
-  .stay-card {
-    flex-basis: 88%;
-  }
-
-  .f-grid {
-    gap: 25px 12px;
-  }
-}
-
-/* =========================================
-   LANDSCAPE MOBILE
-========================================= */
-
-@media (max-width: 900px) and (orientation: landscape) {
-
-  .hero {
-    min-height: 520px;
-    padding-bottom: 100px;
-  }
-
-  .hero-bg {
-    height: 100%;
-  }
-
-  .hero-content {
-    padding-top: 35px;
-  }
-}
-
-/* =========================================
-   ACCESSIBILITY
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
   }
 }
