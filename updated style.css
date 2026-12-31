@@ -1,16 +1,81 @@
 
 /* =========================================
-   AMAYAA - ADDITIONAL LAYOUT CORRECTIONS
+   AMAYAA RESORT - FINAL RESPONSIVE FIX
+   Desktop | Laptop | Tablet | Mobile
 ========================================= */
 
-/* Navbar */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+section,
+footer {
+  min-width: 0;
+}
+
+.discover > *,
+.nature > *,
+.why-grid > *,
+.dine-grid > *,
+.exp-grid > *,
+.stay-grid > *,
+.review-grid > *,
+.f-grid > * {
+  min-width: 0;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+/* NAVBAR */
 .navbar {
   position: relative;
   z-index: 100;
+  width: 100%;
 }
 
 .nav-pill {
   position: relative;
+  min-width: 0;
 }
 
 .menu-btn {
@@ -25,37 +90,7 @@
   text-decoration: none;
 }
 
-/* Hero */
-.hero {
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-bg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-}
-
-/* Images */
-.discover-img,
-.why-photo,
-.nature-img,
-.dine-photo,
-.exp-photo,
-.review-feature img,
-.stay-card img {
-  display: block;
-  width: 100%;
-  object-fit: cover;
-}
-
-/* Discover and Nature */
+/* DISCOVER */
 .discover,
 .nature {
   display: grid;
@@ -64,26 +99,15 @@
   gap: 40px;
 }
 
-/* Why section */
-.why-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: 28px;
-  align-items: stretch;
+.discover-img,
+.nature-img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  object-fit: cover;
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.col {
-  display: grid;
-  gap: 20px;
-}
-
-/* Gallery */
+/* ABOUT GALLERY */
 .gallery {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -93,12 +117,45 @@
 .gallery img {
   width: 100%;
   height: 100%;
-  min-height: 180px;
+  min-height: 170px;
   object-fit: cover;
-  border-radius: 12px;
 }
 
-/* Dining */
+/* WHY CHOOSE US */
+.why-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.why-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.col {
+  display: grid;
+  gap: 18px;
+}
+
+.card {
+  min-width: 0;
+}
+
+.card img {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* DINING */
 .dine-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -106,13 +163,24 @@
 }
 
 .dine-photo {
+  display: block;
+  width: 100%;
   height: 320px;
+  object-fit: cover;
 }
 
-/* Experiences */
+.dine-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+/* EXPERIENCES */
 .exp-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 30px;
   align-items: center;
 }
@@ -123,7 +191,12 @@
   gap: 16px;
 }
 
-/* Reviews */
+.exp-photo {
+  width: 100%;
+  object-fit: cover;
+}
+
+/* REVIEWS */
 .review-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -136,15 +209,41 @@
 }
 
 .review-feature img {
+  width: 100%;
   height: 260px;
+  object-fit: cover;
 }
 
-/* Stays */
+/* SHOWCASE SLIDER */
+.slider {
+  width: 100%;
+  min-width: 0;
+}
+
+.show-stage {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.show-stage img {
+  max-width: 100%;
+  object-fit: cover;
+}
+
+.show-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* ACCOMMODATION */
 .stay-grid {
   display: grid;
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr);
-  gap: 30px;
   align-items: center;
+  gap: 30px;
 }
 
 .stay-cards {
@@ -159,26 +258,92 @@
 }
 
 .stay-card img {
+  width: 100%;
   height: 220px;
-  border-radius: 12px;
+  object-fit: cover;
 }
 
-/* Footer */
+/* FOOTER */
 .f-grid {
   display: grid;
-  grid-template-columns: 1.5fr repeat(3, 1fr);
-  gap: 30px;
+  grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
+  gap: 28px;
 }
 
-/* Tablet */
-@media (max-width: 1024px) {
+.f-logo {
+  max-width: 100%;
+}
+
+/* LAPTOP */
+@media (min-width: 1025px) and (max-width: 1399px) {
+  .hero-content {
+    padding-left: 45px;
+    padding-right: 45px;
+  }
+
+  .navbar {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .discover,
+  .nature,
+  .why,
+  .dine-grid,
+  .exp-grid,
+  .stay-grid,
+  .reviews,
+  .showcase {
+    padding-left: 35px;
+    padding-right: 35px;
+  }
+}
+
+/* TABLET */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .navbar {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
   .discover,
   .nature {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding: 50px 25px;
   }
 
   .why-grid {
     grid-template-columns: 1fr;
+  }
+
+  .dine-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .exp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .review-grid {
@@ -196,34 +361,113 @@
   .f-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-/* Mobile */
+/* MOBILE */
 @media (max-width: 600px) {
-  .discover,
-  .nature,
-  .dine-grid,
-  .exp-grid,
-  .stay-grid {
-    grid-template-columns: 1fr;
+  .hero {
+    min-height: 0;
+  }
+
+  .navbar {
+    width: 100%;
+    padding: 12px 15px;
+  }
+
+  .nav-pill {
+    width: 100%;
+  }
+
+  .menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hero-content {
+    width: 100%;
+    padding: 30px 18px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(32px, 9vw, 48px);
+    line-height: 1.1;
+  }
+
+  .hero-content .text br,
+  .lead br,
+  .about-sub br {
+    display: none;
   }
 
   .discover,
   .nature {
-    gap: 24px;
+    grid-template-columns: 1fr;
+    padding: 45px 18px;
+    gap: 25px;
   }
 
+  .about,
+  .why,
+  .reviews,
+  .showcase {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .why-grid,
   .cards,
-  .review-grid {
+  .dine-grid,
+  .exp-grid,
+  .review-grid,
+  .stay-grid {
     grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .dine-grid,
+  .exp-grid,
+  .stay-grid {
+    padding-left: 18px;
+    padding-right: 18px;
   }
 
   .gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .gallery img {
-    min-height: 140px;
+    min-height: 135px;
+  }
+
+  .why-photo,
+  .discover-img,
+  .nature-img,
+  .dine-photo,
+  .exp-photo {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
   }
 
   .dine-photo {
@@ -243,18 +487,48 @@
   }
 
   .stay-card img {
-    height: 240px;
+    height: 230px;
   }
 
   .f-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 18px;
+    gap: 22px;
+  }
+
+  .cta {
+    max-width: 100%;
+  }
+
+  .cta h2 {
+    font-size: clamp(27px, 7vw, 38px);
   }
 }
 
+/* SMALL MOBILE */
 @media (max-width: 380px) {
-  .f-grid,
-  .exp-cards {
+  .hero-content h1 {
+    font-size: 34px;
+  }
+
+  .exp-cards,
+  .f-grid {
     grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    gap: 8px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }
 
