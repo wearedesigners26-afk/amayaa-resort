@@ -1,355 +1,261 @@
 
 /* =========================================
-   AMAYAA RESORT - RESPONSIVE FIX
-   Desktop | Laptop | Tablet | Mobile
+   AMAYAA - ADDITIONAL LAYOUT CORRECTIONS
 ========================================= */
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+/* Navbar */
+.navbar {
+  position: relative;
+  z-index: 100;
 }
 
-html {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: clip;
-  scroll-behavior: smooth;
+.nav-pill {
+  position: relative;
 }
 
-body {
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  overflow-x: clip;
+.menu-btn {
+  cursor: pointer;
 }
 
-img,
-video {
-  max-width: 100%;
+.nav-links {
+  list-style: none;
 }
 
-section,
-footer,
+.nav-links a {
+  text-decoration: none;
+}
+
+/* Hero */
 .hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
   width: 100%;
-  min-width: 0;
+  height: 100%;
+  object-fit: cover;
 }
 
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Images */
+.discover-img,
+.why-photo,
+.nature-img,
+.dine-photo,
+.exp-photo,
+.review-feature img,
+.stay-card img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Discover and Nature */
 .discover,
-.about,
-.why,
-.nature,
-.dine,
-.experiences,
-.reviews,
-.showcase,
-.stays,
-.site-footer {
+.nature {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 40px;
+}
+
+/* Why section */
+.why-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.col {
+  display: grid;
+  gap: 20px;
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Dining */
+.dine-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.dine-photo {
+  height: 320px;
+}
+
+/* Experiences */
+.exp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.exp-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Reviews */
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.review-col {
+  display: grid;
+  gap: 20px;
+}
+
+.review-feature img {
+  height: 260px;
+}
+
+/* Stays */
+.stay-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr);
+  gap: 30px;
+  align-items: center;
+}
+
+.stay-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.stay-card {
   min-width: 0;
+  margin: 0;
 }
 
-.discover > *,
-.nature > *,
-.why-grid > *,
-.dine-grid > *,
-.exp-grid > *,
-.stay-grid > *,
-.review-grid > *,
-.f-grid > * {
-  min-width: 0;
+.stay-card img {
+  height: 220px;
+  border-radius: 12px;
 }
 
-/* Desktop */
-@media (min-width: 1200px) {
-  .navbar,
-  .hero-content,
-  .discover,
-  .why,
-  .nature,
-  .dine-grid,
-  .exp-grid,
-  .stay-grid,
-  .f-grid {
-    max-width: 1140px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-}
-
-/* Laptop */
-@media (min-width: 1025px) and (max-width: 1199px) {
-  .navbar {
-    width: calc(100% - 50px);
-  }
-
-  .hero-content {
-    width: calc(100% - 70px);
-  }
-
-  section {
-    padding-left: 35px;
-    padding-right: 35px;
-  }
-
-  .exp-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+/* Footer */
+.f-grid {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 30px;
 }
 
 /* Tablet */
-@media (min-width: 601px) and (max-width: 1024px) {
-  .navbar {
-    width: 100%;
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-
-  .menu-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 20px;
-    right: 20px;
-    z-index: 1000;
-    width: auto;
-    flex-direction: column;
-  }
-
-  .nav-links.open {
-    display: flex;
-  }
-
+@media (max-width: 1024px) {
   .discover,
   .nature {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
   }
 
-  .why-grid,
-  .dine-grid,
-  .stay-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .exp-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+  .why-grid {
+    grid-template-columns: 1fr;
   }
 
   .review-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-
-  .discover-img,
-  .nature-img,
-  .why-photo,
-  .dine-photo,
-  .exp-photo {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    object-fit: cover;
-  }
-
-  .gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .show-stage {
-    max-width: 100%;
+  .stay-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stay-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .f-grid {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
   }
 }
 
 /* Mobile */
 @media (max-width: 600px) {
-  .hero {
-    width: 100%;
-    min-height: 0;
-  }
-
-  .navbar {
-    width: 100%;
-    padding: 12px 16px;
-  }
-
-  .nav-pill {
-    min-width: 0;
-    width: 100%;
-  }
-
-  .menu-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 12px;
-    right: 12px;
-    z-index: 1000;
-    width: auto;
-    flex-direction: column;
-  }
-
-  .nav-links.open {
-    display: flex;
-  }
-
-  .hero-content {
-    width: 100%;
-    max-width: 100%;
-    padding: 30px 18px;
-  }
-
-  .hero-content h1 {
-    font-size: clamp(32px, 9vw, 48px);
-    line-height: 1.1;
-  }
-
   .discover,
-  .about,
-  .why,
   .nature,
-  .reviews,
-  .showcase {
-    width: 100%;
-    padding-left: 18px;
-    padding-right: 18px;
+  .dine-grid,
+  .exp-grid,
+  .stay-grid {
+    grid-template-columns: 1fr;
   }
 
   .discover,
   .nature {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
 
-  .why-grid,
-  .dine-grid,
-  .exp-grid,
-  .review-grid,
-  .stay-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-  }
-
-  .dine-grid,
-  .exp-grid,
-  .stay-grid,
-  .f-grid {
-    padding-left: 18px;
-    padding-right: 18px;
-  }
-
-  .discover-img,
-  .nature-img,
-  .why-photo,
-  .dine-photo,
-  .exp-photo {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    object-fit: cover;
+  .cards,
+  .review-grid {
+    grid-template-columns: 1fr;
   }
 
   .gallery {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
   }
 
-  .cards {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+  .gallery img {
+    min-height: 140px;
+  }
+
+  .dine-photo {
+    height: 230px;
   }
 
   .exp-cards {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
   }
 
-  .show-stage {
-    width: 100%;
-    max-width: 100%;
+  .review-feature img {
+    height: 220px;
   }
 
   .stay-cards {
-    max-width: 100%;
+    grid-template-columns: 1fr;
   }
 
-  .cta {
-    max-width: 100%;
+  .stay-card img {
+    height: 240px;
   }
 
   .f-grid {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
   }
 }
 
-/* Small Mobile */
 @media (max-width: 380px) {
-  .hero-content {
-    padding-left: 14px;
-    padding-right: 14px;
-  }
-
-  .hero-content h1 {
-    font-size: 34px;
-  }
-
-  .exp-cards,
-  .f-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .navbar {
-    padding-left: 12px;
-    padding-right: 12px;
+  .f-grid,
+  .exp-cards {
+    grid-template-columns: 1fr;
   }
 }
 
-/* Landscape Mobile */
-@media (max-width: 900px) and (orientation: landscape) {
-  .hero {
-    min-height: 100vh;
-  }
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
 
