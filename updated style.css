@@ -1,7 +1,8 @@
 
-/* =====================================
-   AMAYAA - FINAL RESPONSIVE OVERRIDES
-===================================== */
+/* =========================================
+   AMAYAA RESORT - RESPONSIVE FIX
+   Desktop | Laptop | Tablet | Mobile
+========================================= */
 
 *,
 *::before,
@@ -9,23 +10,32 @@
   box-sizing: border-box;
 }
 
-html,
-body {
+html {
   width: 100%;
   max-width: 100%;
   overflow-x: clip;
+  scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-}
-
-img {
+  width: 100%;
   max-width: 100%;
-  height: auto;
+  margin: 0;
+  overflow-x: clip;
 }
 
-.hero,
+img,
+video {
+  max-width: 100%;
+}
+
+section,
+footer,
+.hero {
+  width: 100%;
+  min-width: 0;
+}
+
 .discover,
 .about,
 .why,
@@ -36,18 +46,6 @@ img {
 .showcase,
 .stays,
 .site-footer {
-  width: 100%;
-  min-width: 0;
-}
-
-.discover,
-.nature,
-.why-grid,
-.dine-grid,
-.exp-grid,
-.stay-grid,
-.review-grid,
-.f-grid {
   min-width: 0;
 }
 
@@ -62,49 +60,126 @@ img {
   min-width: 0;
 }
 
-@media (max-width: 1024px) {
+/* Desktop */
+@media (min-width: 1200px) {
+  .navbar,
+  .hero-content,
+  .discover,
+  .why,
+  .nature,
+  .dine-grid,
+  .exp-grid,
+  .stay-grid,
+  .f-grid {
+    max-width: 1140px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Laptop */
+@media (min-width: 1025px) and (max-width: 1199px) {
   .navbar {
-    width: 100%;
+    width: calc(100% - 50px);
   }
 
-  .nav-pill {
-    min-width: 0;
+  .hero-content {
+    width: calc(100% - 70px);
+  }
+
+  section {
+    padding-left: 35px;
+    padding-right: 35px;
+  }
+
+  .exp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .navbar {
+    width: 100%;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 20px;
+    right: 20px;
     z-index: 1000;
+    width: auto;
+    flex-direction: column;
+  }
+
+  .nav-links.open {
+    display: flex;
   }
 
   .discover,
   .nature {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
   }
 
   .why-grid,
   .dine-grid,
   .stay-grid {
-    grid-template-columns: minmax(0, 1fr);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
   }
 
-  .why-photo,
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
   .discover-img,
   .nature-img,
+  .why-photo,
   .dine-photo,
   .exp-photo {
     width: 100%;
     max-width: 100%;
+    height: auto;
+    object-fit: cover;
   }
 
-  .exp-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .review-grid {
+  .gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .show-stage {
+    max-width: 100%;
+  }
+
+  .f-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
   }
 }
 
+/* Mobile */
 @media (max-width: 600px) {
   .hero {
     width: 100%;
@@ -112,28 +187,73 @@ img {
   }
 
   .navbar {
-    padding-left: 14px;
-    padding-right: 14px;
+    width: 100%;
+    padding: 12px 16px;
+  }
+
+  .nav-pill {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 12px;
+    right: 12px;
+    z-index: 1000;
+    width: auto;
+    flex-direction: column;
+  }
+
+  .nav-links.open {
+    display: flex;
   }
 
   .hero-content {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px 18px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(32px, 9vw, 48px);
+    line-height: 1.1;
+  }
+
+  .discover,
+  .about,
+  .why,
+  .nature,
+  .reviews,
+  .showcase {
     width: 100%;
     padding-left: 18px;
     padding-right: 18px;
   }
 
   .discover,
-  .why,
-  .nature,
-  .reviews,
-  .showcase {
-    padding-left: 18px;
-    padding-right: 18px;
+  .nature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
 
-  .about {
-    padding-left: 18px;
-    padding-right: 18px;
+  .why-grid,
+  .dine-grid,
+  .exp-grid,
+  .review-grid,
+  .stay-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
   }
 
   .dine-grid,
@@ -144,22 +264,33 @@ img {
     padding-right: 18px;
   }
 
+  .discover-img,
+  .nature-img,
+  .why-photo,
+  .dine-photo,
+  .exp-photo {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
   .gallery {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
-  .why-grid,
-  .cards,
-  .dine-grid,
-  .exp-grid,
-  .review-grid,
-  .stay-grid {
+  .cards {
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
   }
 
-  .exp-cards,
-  .f-grid {
+  .exp-cards {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .show-stage {
@@ -172,17 +303,53 @@ img {
   }
 
   .cta {
-    width: 100%;
+    max-width: 100%;
+  }
+
+  .f-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
 }
 
+/* Small Mobile */
 @media (max-width: 380px) {
-  .exp-cards,
-  .f-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .hero-content {
+    padding-left: 14px;
+    padding-right: 14px;
   }
 
   .hero-content h1 {
     font-size: 34px;
   }
+
+  .exp-cards,
+  .f-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .navbar {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
 }
+
+/* Landscape Mobile */
+@media (max-width: 900px) and (orientation: landscape) {
+  .hero {
+    min-height: 100vh;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
